@@ -41,3 +41,7 @@ Datos/salida/
 
 # Salidas del Proyecto I
 proyecto_i/salida/
+
+# Dataset completo de IBM (muy grande para github)
+Datos/ibm_transactions/
+proyecto_ii/salida/

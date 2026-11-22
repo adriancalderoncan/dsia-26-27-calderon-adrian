@@ -1,16 +1,18 @@
 import pytest
 
-from sleep_app.loader import DataLoadError, load
+from aml_app.loader import COLUMNAS, DataLoadError, load
 
 
-def test_load_csv(tmp_path, registros_validos):
-    fichero = tmp_path / "sueno.csv"
-    registros_validos.to_csv(fichero, index=False)
-
-    df = load(fichero)
+def test_load_renombra_las_columnas(csv_original):
+    df = load(csv_original)
 
     assert len(df) == 4
-    assert "total_sleep_hours" in df.columns
+    assert list(df.columns) == list(COLUMNAS.values())
+
+
+def test_load_mantiene_los_ceros_del_banco(csv_original):
+    df = load(csv_original)
+    assert df["banco_origen"].iloc[0] == "010"
 
 
 def test_load_path_inexistente_lanza_dataloaderror(tmp_path):
@@ -19,7 +21,7 @@ def test_load_path_inexistente_lanza_dataloaderror(tmp_path):
 
 
 def test_load_extension_no_csv_lanza_dataloaderror(tmp_path):
-    fichero = tmp_path / "sueno.json"
+    fichero = tmp_path / "transacciones.json"
     fichero.write_text("[]", encoding="utf-8")
     with pytest.raises(DataLoadError, match="csv"):
         load(fichero)

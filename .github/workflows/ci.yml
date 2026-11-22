@@ -33,11 +33,19 @@ jobs:
             --cov-report=term-missing \
             --cov-fail-under=60
 
-      - name: Proyecto I (ventas_app + sleep_app) + coverage gate (>= 60%)
+      - name: Proyecto I (ventas_app + aml_app) + coverage gate (>= 60%)
         working-directory: proyecto_i
         run: |
           pytest -q \
             --cov=ventas_app \
-            --cov=sleep_app \
+            --cov=aml_app \
+            --cov-report=term-missing \
+            --cov-fail-under=60
+
+      - name: Proyecto II (aml) + coverage gate (>= 60%)
+        working-directory: proyecto_ii
+        run: |
+          pytest -q \
+            --cov=aml \
             --cov-report=term-missing \
             --cov-fail-under=60

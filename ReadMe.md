@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/workflows/ci.yml/badge.svg)
 
-Repositorio de la asignatura Desarrollo de Soluciones de IA. Aquí van los ejercicios de clase y el Proyecto 1.
+Repositorio de la asignatura Desarrollo de Soluciones de IA. Aquí van los ejercicios de clase, el Proyecto I y el Proyecto II.
 
 **Cómo instalar**
 
@@ -18,7 +18,7 @@ pip install -r requirements.txt
 
 **Carpetas**
 
-Datos: los csv de ventas e iris y las salidas del E1
+Datos: los csv de ventas e iris y las salidas del E1. En Datos/ibm_transactions/ va el HI-Small_Trans.csv de Kaggle, que no se sube a GitHub porque ocupa 476 MB
 
 ejercicios: los ejercicios de clase
 
@@ -38,7 +38,9 @@ ejercicios/ai_api_client.py, prompts.txt y respuestas.jsonl: E5, cliente de IA c
 
 ejercicios/notas_tema3.md: respuestas escritas del E4 y el E5
 
-proyecto_i: el Proyecto I (Parte A ventas_app y Parte B sleep_app). Cómo se ejecuta, el dataset y los tests están en proyecto_i/README.md
+proyecto_i: el Proyecto I (Parte A ventas_app y Parte B aml_app con las transacciones de IBM). Cómo se ejecuta, el dataset y los tests están en proyecto_i/README.md
+
+proyecto_ii: el Proyecto II, detección de blanqueo con un modelo de sklearn y explicación de las alertas con Hugging Face. Todo está en proyecto_ii/README.md
 
 **Cómo ejecutar ventas_app**
 
@@ -104,10 +106,10 @@ pytest -q --cov=ejercicios.ventas_app --cov=ejercicios.pipeline_ventas --cov=eje
 
 Workflow: .github/workflows/ci.yml
 
-En cada push a main y en cada pull request GitHub instala el requirements.txt con Python 3.12 y pasa los tests con pytest en dos pasos: primero los de los ejercicios y después los del Proyecto I (dentro de proyecto_i, con cobertura de ventas_app y sleep_app). Si falla algún test o la cobertura baja del 60% se pone en rojo.
+En cada push a main y en cada pull request GitHub instala el requirements.txt con Python 3.12 y pasa los tests con pytest en tres pasos: primero los de los ejercicios, después los del Proyecto I (dentro de proyecto_i, con cobertura de ventas_app y aml_app) y al final los del Proyecto II (dentro de proyecto_ii, con cobertura de aml). Si falla algún test o la cobertura baja del 60% se pone en rojo.
 
-Último run en verde: (https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/38136729700)
+Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/38157754342
 
 **Variables de entorno**
 
-Solo hacen falta para usar proveedores de IA reales (openai, anthropic o hf). Se copia .env.example a .env y se rellenan las claves. El .env no se sube a GitHub. El modo mock no necesita ninguna.
+Solo hacen falta para usar proveedores de IA reales (openai, anthropic o hf). En el Proyecto II solo se usa HF_TOKEN (y HF_MODEL si se quiere cambiar el modelo). Se copia .env.example a .env y se rellenan las claves. El .env no se sube a GitHub. El modo mock no necesita ninguna.

@@ -49,3 +49,11 @@ jobs:
             --cov=aml \
             --cov-report=term-missing \
             --cov-fail-under=60
+
+      - name: Proyecto III (API y dashboard) + coverage gate (>= 60%)
+        working-directory: proyecto_iii
+        run: |
+          pytest -q \
+            --cov=servicio \
+            --cov-report=term-missing \
+            --cov-fail-under=60

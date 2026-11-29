@@ -1,0 +1,25 @@
+# Blueprint de Render para el Proyecto III (API y dashboard en el mismo servicio)
+services:
+  - type: web
+    name: dsia-aml-calderon
+    runtime: python
+    plan: free
+    branch: main
+    # el build comprueba con el pipeline del Proyecto II que el modelo y la muestra funcionan
+    buildCommand: >
+      pip install -r proyecto_iii/requirements.txt &&
+      cd proyecto_ii && python -m aml.pipeline --input data/muestra.csv --output-dir salida --explicar 0
+    # un solo worker porque las metricas y el historial estan en memoria
+    startCommand: gunicorn --chdir proyecto_iii wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: PROVEEDOR_IA
+        value: mock
+      - key: LOG_LEVEL
+        value: INFO
+      - key: TIMEOUT_IA
+        value: "20"
+      - key: HF_TOKEN
+        sync: false

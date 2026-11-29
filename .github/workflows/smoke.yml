@@ -1,0 +1,22 @@
+# Smoke test contra el servicio desplegado en Render (se lanza a mano desde la pestaña Actions)
+name: smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL del servicio en Render
+        required: true
+        default: https://dsia-aml-calderon.onrender.com
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Smoke test
+        env:
+          URL: ${{ inputs.url }}
+        run: bash proyecto_iii/scripts/smoke_test.sh "$URL"

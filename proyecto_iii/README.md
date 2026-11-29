@@ -187,7 +187,11 @@ MODELO_PATH, MUESTRA_PATH y ETIQUETAS_PATH: para usar otros ficheros (opcionales
 
 **Despliegue en Render**
 
-URL: https://dsia-aml-calderon.onrender.com (pendiente de desplegar)
+URL: https://dsia-aml-calderon.onrender.com (el dashboard está en la raíz y la API en las mismas rutas)
+
+Como es el plan gratuito se duerme después de un rato sin uso y la primera petición puede tardar casi un minuto.
+
+Último smoke en verde contra esa URL: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/46287818918
 
 Versión: 0.9.0-rc1
 

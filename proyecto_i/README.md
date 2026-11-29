@@ -134,4 +134,4 @@ Workflow: .github/workflows/ci.yml (en la raíz del repositorio, uno solo para t
 
 En cada push a main y en cada pull request instala el requirements.txt con Python 3.12 y en la carpeta proyecto_i lanza pytest con cobertura de ventas_app y aml_app. Si falla algún test o la cobertura baja del 60% se pone en rojo.
 
-Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/45062859490
+Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/46286299325

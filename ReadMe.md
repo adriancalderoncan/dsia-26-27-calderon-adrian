@@ -44,7 +44,7 @@ proyecto_i: el Proyecto I (Parte A ventas_app y Parte B aml_app con las transacc
 
 proyecto_ii: el Proyecto II, detección de blanqueo con un modelo de sklearn y explicación de las alertas con Hugging Face. Todo está en proyecto_ii/README.md
 
-proyecto_iii: el Proyecto III, el detector del II como servicio web (API con Flask y dashboard) con logs, métricas y despliegue en Render. Todo está en proyecto_iii/README.md
+proyecto_iii: el Proyecto III, el detector del II como servicio web (API con Flask y dashboard) con logs, métricas y despliegue en Render. Está desplegado en https://dsia-aml-calderon.onrender.com y todo se explica en proyecto_iii/README.md
 
 render.yaml: el Blueprint de Render del Proyecto III
 
@@ -118,7 +118,7 @@ En cada push a main y en cada pull request GitHub instala el requirements.txt co
 
 Además está .github/workflows/smoke.yml, que se lanza a mano desde la pestaña Actions y pasa el smoke test del Proyecto III contra la URL de Render.
 
-Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/45062859490
+Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/46286299325
 
 **Variables de entorno**
 

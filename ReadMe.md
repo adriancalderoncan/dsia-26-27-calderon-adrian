@@ -2,11 +2,13 @@
 
 ![CI](https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/workflows/ci.yml/badge.svg)
 
-Repositorio de la asignatura Desarrollo de Soluciones de IA. Aquí van los ejercicios de clase, el Proyecto I y el Proyecto II.
+Repositorio de la asignatura Desarrollo de Soluciones de IA. Aquí van los ejercicios de clase y los Proyectos I, II y III. En docs/resumen_proyectos.pdf hay un resumen corto de los tres proyectos.
+
+Solo he usado herramientas de IA en el Proyecto III. Lo explico en proyecto_iii/AI_USAGE.md. Los ejercicios y los Proyectos I y II están hechos sin IA.
 
 **Cómo instalar**
 
-Hace falta Python 3.13. En la terminal, desde la carpeta del repo:
+En local lo he hecho con Python 3.13. La CI y Render usan Python 3.12, con las dos funciona. En la terminal, desde la carpeta del repo:
 
 py -3.13 -m venv .venv
 
@@ -41,6 +43,12 @@ ejercicios/notas_tema3.md: respuestas escritas del E4 y el E5
 proyecto_i: el Proyecto I (Parte A ventas_app y Parte B aml_app con las transacciones de IBM). Cómo se ejecuta, el dataset y los tests están en proyecto_i/README.md
 
 proyecto_ii: el Proyecto II, detección de blanqueo con un modelo de sklearn y explicación de las alertas con Hugging Face. Todo está en proyecto_ii/README.md
+
+proyecto_iii: el Proyecto III, el detector del II como servicio web (API con Flask y dashboard) con logs, métricas y despliegue en Render. Todo está en proyecto_iii/README.md
+
+render.yaml: el Blueprint de Render del Proyecto III
+
+docs/resumen_proyectos.pdf: resumen de los Proyectos I, II y III
 
 **Cómo ejecutar ventas_app**
 
@@ -106,10 +114,12 @@ pytest -q --cov=ejercicios.ventas_app --cov=ejercicios.pipeline_ventas --cov=eje
 
 Workflow: .github/workflows/ci.yml
 
-En cada push a main y en cada pull request GitHub instala el requirements.txt con Python 3.12 y pasa los tests con pytest en tres pasos: primero los de los ejercicios, después los del Proyecto I (dentro de proyecto_i, con cobertura de ventas_app y aml_app) y al final los del Proyecto II (dentro de proyecto_ii, con cobertura de aml). Si falla algún test o la cobertura baja del 60% se pone en rojo.
+En cada push a main y en cada pull request GitHub instala el requirements.txt con Python 3.12 y pasa los tests con pytest en cuatro pasos: primero los de los ejercicios, después los del Proyecto I (dentro de proyecto_i, con cobertura de ventas_app y aml_app), los del Proyecto II (dentro de proyecto_ii, con cobertura de aml) y al final los del Proyecto III (dentro de proyecto_iii, con cobertura de servicio). Si falla algún test o la cobertura baja del 60% se pone en rojo.
 
-Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/38157754342
+Además está .github/workflows/smoke.yml, que se lanza a mano desde la pestaña Actions y pasa el smoke test del Proyecto III contra la URL de Render.
+
+Último run en verde: https://github.com/adriancalderoncan/dsia-26-27-calderon-adrian/actions/runs/45062859490
 
 **Variables de entorno**
 
-Solo hacen falta para usar proveedores de IA reales (openai, anthropic o hf). En el Proyecto II solo se usa HF_TOKEN (y HF_MODEL si se quiere cambiar el modelo). Se copia .env.example a .env y se rellenan las claves. El .env no se sube a GitHub. El modo mock no necesita ninguna.
+Solo hacen falta para usar proveedores de IA reales (openai, anthropic o hf). En el Proyecto II solo se usa HF_TOKEN (y HF_MODEL si se quiere cambiar el modelo). El Proyecto III además lee PROVEEDOR_IA, TIMEOUT_IA, MOCK_FALLO y LOG_LEVEL, que se explican en proyecto_iii/README.md. Se copia .env.example a .env y se rellenan las claves. El .env no se sube a GitHub. El modo mock no necesita ninguna.

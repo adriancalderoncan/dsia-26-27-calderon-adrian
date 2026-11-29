@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detector de blanqueo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <div class="logo">AML</div>
+      <div>
+        <h1>Detector de blanqueo</h1>
+        <p class="sub">Proyecto III DSIA · versión {{ version }} · todo lo que se ve sale de la API</p>
+      </div>
+    </div>
+    <div class="cabecera-derecha">
+      <div id="checks" class="checks"></div>
+      <div id="estado" class="estado">cargando...</div>
+    </div>
+  </header>
+
+  <main>
+    <div id="kpis" class="kpis"></div>
+
+    <section class="panel">
+      <div class="panel-titulo">
+        <div>
+          <h2>Analizar transacciones</h2>
+          <p class="ayuda">Saca transacciones al azar de la muestra del Proyecto II, marca las que quieras y analízalas juntas con POST /analyze/varias.</p>
+        </div>
+      </div>
+
+      <div class="barra">
+        <button id="cargar-muestra">Sacar 10 transacciones</button>
+        <label class="campo-corto">tipo
+          <select id="tipo-muestra">
+            <option value="todas">al azar</option>
+            <option value="mezcla">mitad blanqueo y mitad no</option>
+            <option value="blanqueo">solo blanqueo</option>
+          </select>
+        </label>
+        <span class="separador"></span>
+        <label class="campo-corto">explicar
+          <input id="explicar-seleccion" type="number" value="3" min="0" max="10">
+        </label>
+        <button id="analizar-seleccion" class="principal" disabled>Analizar seleccionadas</button>
+      </div>
+
+      <div class="tabla-scroll"><table id="tabla-muestra" class="tabla"></table></div>
+      <div id="resultado-seleccion"></div>
+
+      <details class="manual">
+        <summary>Escribir una transacción a mano (POST /analyze)</summary>
+        <form id="form-transaccion" class="formulario">
+          <label>fecha <input name="fecha" value="2022/09/01 00:00"></label>
+          <label>banco_origen <input name="banco_origen"></label>
+          <label>cuenta_origen <input name="cuenta_origen"></label>
+          <label>banco_destino <input name="banco_destino"></label>
+          <label>cuenta_destino <input name="cuenta_destino"></label>
+          <label>importe_pagado <input name="importe_pagado" type="number" step="any"></label>
+          <label>moneda_pago <input name="moneda_pago" value="US Dollar"></label>
+          <label>importe_recibido <input name="importe_recibido" type="number" step="any"></label>
+          <label>moneda_recibida <input name="moneda_recibida" value="US Dollar"></label>
+          <label>formato_pago <input name="formato_pago" value="ACH"></label>
+          <label class="check"><input type="checkbox" name="explicar" checked> explicar con el LLM</label>
+          <button type="submit" class="principal">Analizar</button>
+        </form>
+        <div id="resultado"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="panel-titulo">
+        <div>
+          <h2>Analizar un lote</h2>
+          <p class="ayuda">Sube un csv con el formato de IBM o déjalo vacío para usar la muestra entera (5000 transacciones). Va a POST /lote.</p>
+        </div>
+      </div>
+      <form id="form-lote" class="barra">
+        <input type="file" name="fichero" accept=".csv">
+        <label class="campo-corto">explicar <input name="explicar" type="number" value="3" min="0" max="10"></label>
+        <button type="submit" class="principal">Analizar lote</button>
+      </form>
+      <div id="resultado-lote"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-titulo">
+        <div>
+          <h2>Alertas recientes</h2>
+          <p class="ayuda">Confirmar va a POST /etiquetas y suma la transacción al historial de las dos cuentas.</p>
+        </div>
+      </div>
+      <div class="tabla-scroll"><table id="tabla-alertas" class="tabla"></table></div>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="panel">
+        <h2>Últimos análisis</h2>
+        <div class="tabla-scroll"><table id="tabla-lotes" class="tabla"></table></div>
+      </section>
+      <section class="panel">
+        <h2>Métricas del servicio</h2>
+        <div id="tarjetas" class="tarjetas"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Log reciente</h2>
+      <pre id="logs" class="logs"></pre>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# solo lo que hace falta para arrancar el servicio (lo usa Render)
+pandas>=3.0,<4
+# misma version con la que se entreno el modelo.joblib del Proyecto II
+scikit-learn==1.9.1
+joblib>=1.4,<2
+huggingface_hub>=0.30,<3
+python-dotenv>=1.0,<2
+Flask>=3.0,<4
+gunicorn>=22,<24

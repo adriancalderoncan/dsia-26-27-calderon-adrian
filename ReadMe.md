@@ -50,6 +50,8 @@ render.yaml: el Blueprint de Render del Proyecto III
 
 docs/resumen_proyectos.pdf: resumen de los Proyectos I, II y III
 
+docs/presentacion.pdf: la presentación final del proyecto
+
 **Cómo ejecutar ventas_app**
 
 Desde la carpeta del repo con el .venv activado:

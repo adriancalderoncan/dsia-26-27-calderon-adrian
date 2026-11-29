@@ -21,6 +21,8 @@ MODELO_HF = "meta-llama/Llama-3.1-8B-Instruct"
 MAX_TOKENS = 200
 MAX_REINTENTOS = 2
 ESPERA_SEGUNDOS = 0.5
+# segundos como mucho por llamada, sin esto se puede quedar esperando para siempre
+TIMEOUT_HF = 30
 
 
 @dataclass
@@ -51,7 +53,7 @@ def explicar(proveedor: str, prompt: str, modelo: str | None = None) -> Explicac
         from huggingface_hub import InferenceClient
 
         elegido = modelo or os.getenv("HF_MODEL") or MODELO_HF
-        cliente = InferenceClient(api_key=token, provider="auto")
+        cliente = InferenceClient(api_key=token, provider="auto", timeout=TIMEOUT_HF)
         try:
             respuesta = cliente.chat_completion(
                 messages=[{"role": "user", "content": prompt}],

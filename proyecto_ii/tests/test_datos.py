@@ -30,6 +30,16 @@ def test_sin_is_laundering_tambien_carga(tmp_path, csv_transacciones):
     assert "es_blanqueo" not in cargar_transacciones(fichero).columns
 
 
+@pytest.mark.parametrize("valor", [None, "si", "2"])
+def test_is_laundering_mal(tmp_path, csv_transacciones, valor):
+    df = pd.read_csv(csv_transacciones, dtype=str)
+    df.loc[0, "Is Laundering"] = valor
+    fichero = tmp_path / "etiqueta_mal.csv"
+    df.to_csv(fichero, index=False)
+    with pytest.raises(DatosError, match="Is Laundering"):
+        cargar_transacciones(fichero)
+
+
 @pytest.mark.parametrize("nombre, contenido, mensaje", [
     ("no_existe.csv", None, "No existe"),
     ("datos.json", "[]", "csv"),

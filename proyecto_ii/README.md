@@ -154,7 +154,7 @@ explicaciones.jsonl: una línea por alerta explicada (fila, probabilidad, latenc
 
 run.log: el log de la ejecución (también sale por pantalla)
 
-Si se vuelve a lanzar con la misma carpeta sobrescribe los ficheros. Si el csv no trae Is Laundering también funciona, solo que no se puede evaluar.
+Si se vuelve a lanzar con la misma carpeta sobrescribe los ficheros. Si el csv no trae Is Laundering también funciona, solo que no se puede evaluar. Si la trae pero con algún valor que no es 0 o 1 se para con un error de entrada.
 
 Códigos de salida: 0 todo bien, 1 no se puede cargar el modelo y 2 la entrada está mal (no existe el fichero o faltan columnas). Si falla Hugging Face el pipeline no se para, lo apunta en el log y sigue sin explicaciones.
 

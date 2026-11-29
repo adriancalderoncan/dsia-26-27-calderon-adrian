@@ -54,6 +54,12 @@ def cargar_transacciones(path: Path) -> pd.DataFrame:
     df["fecha"] = pd.to_datetime(df["fecha"], format="%Y/%m/%d %H:%M", errors="coerce")
     for col in ["importe_recibido", "importe_pagado"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
+    if "es_blanqueo" in df.columns:
+        # si la etiqueta viene mal no se puede entrenar ni evaluar con ella
+        etiqueta = pd.to_numeric(df["es_blanqueo"], errors="coerce")
+        if not etiqueta.isin([0, 1]).all():
+            raise DatosError("La columna Is Laundering solo puede tener 0 o 1")
+        df["es_blanqueo"] = etiqueta.astype(int)
 
     # fuera las filas con nulos, fechas mal o importes que no sean positivos
     malas = df[OBLIGATORIAS].isna().any(axis=1) | (df["importe_pagado"] <= 0) | (df["importe_recibido"] <= 0)

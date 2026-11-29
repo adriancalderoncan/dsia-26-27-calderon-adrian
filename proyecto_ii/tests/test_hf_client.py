@@ -10,7 +10,7 @@ from aml.hf_client import ErrorTransitorio, HFClientError, crear_prompt, explica
 class ClienteFalso:
     """Hace de InferenceClient para no llamar a internet."""
 
-    def __init__(self, api_key, provider):
+    def __init__(self, api_key, provider, timeout):
         self.api_key = api_key
 
     def chat_completion(self, messages, model, max_tokens):
